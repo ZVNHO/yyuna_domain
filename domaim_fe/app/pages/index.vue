@@ -29,6 +29,7 @@ const items = [
   { label: '제빵 이야기', icon: 'i-lucide-croissant', value: 'baking' },
   { label: '방명록', icon: 'i-lucide-message-circle-heart', value: 'guestbook' },
   { label: '자료실', icon: 'i-lucide-folder-open', value: 'library' },
+  { label: '내 일정', icon: 'i-lucide-calendar-days', value: 'schedule' },
   { label: '개발 뉴스', icon: 'i-lucide-newspaper', value: 'news' }
 ] satisfies TabsItem[]
 
@@ -163,6 +164,7 @@ const githubUrl = 'https://github.com/ZVNHO'
       <HomeBakingTab v-else-if="active === 'baking'" />
       <HomeGuestbookTab v-else-if="active === 'guestbook'" />
       <HomeLibraryTab v-else-if="active === 'library'" />
+      <HomeScheduleTab v-else-if="active === 'schedule'" />
       <HomeNewsTab v-else-if="active === 'news'" />
     </UContainer>
 

@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.demo.repository.PhoneVerificationRepository">
+<mapper namespace="com.example.demo.auth.PhoneVerificationRepository">
     <!-- 시간 비교는 모두 DB의 NOW() 기준으로 해서 서버와 DB의 시간대 차이를 피한다 -->
-    <select id="findByPhone" resultType="com.example.demo.repository.entity.PhoneVerification">
+    <select id="findByPhone" resultType="com.example.demo.auth.entity.PhoneVerification">
         SELECT id, phone, code_hash, attempts, verified_token,
                last_sent_at > NOW() - INTERVAL 1 MINUTE                          AS recently_sent,
                (window_started_at > NOW() - INTERVAL 1 DAY AND sent_count >= 5) AS daily_limit_reached,

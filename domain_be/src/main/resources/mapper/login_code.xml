@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.demo.repository.LoginCodeRepository">
+<mapper namespace="com.example.demo.auth.LoginCodeRepository">
     <!-- 시간 비교는 모두 DB의 NOW() 기준으로 해서 서버와 DB의 시간대 차이를 피한다 -->
     <insert id="insertCode" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO login_code (member_id, challenge, code_hash, expires_at)
@@ -14,7 +14,7 @@
         WHERE member_id = #{memberId}
     </delete>
 
-    <select id="findRecentByMemberId" resultType="com.example.demo.repository.entity.LoginCode">
+    <select id="findRecentByMemberId" resultType="com.example.demo.auth.entity.LoginCode">
         SELECT id, member_id, challenge, code_hash, attempts
         FROM login_code
         WHERE member_id = #{memberId}
@@ -22,7 +22,7 @@
           AND attempts &lt; 5
     </select>
 
-    <select id="findValidByChallenge" resultType="com.example.demo.repository.entity.LoginCode">
+    <select id="findValidByChallenge" resultType="com.example.demo.auth.entity.LoginCode">
         SELECT id, member_id, challenge, code_hash, attempts
         FROM login_code
         WHERE challenge = #{challenge}

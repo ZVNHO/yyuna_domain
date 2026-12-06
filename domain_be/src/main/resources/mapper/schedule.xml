@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.schedule.ScheduleRepository">
+    <!-- 여러 날 일정도 보이도록 "시작일 <= 기간 끝 AND 종료일 >= 기간 시작"으로 겹치는 일정을 찾는다 -->
+    <select id="findByMemberAndRange" resultType="com.example.demo.schedule.entity.Schedule">
+        SELECT id, member_id, title, memo, start_date, end_date, start_time, end_time, color
+        FROM schedule
+        WHERE member_id = #{memberId}
+          AND start_date &lt;= #{to}
+          AND end_date &gt;= #{from}
+        ORDER BY start_date, start_time IS NOT NULL, start_time, id
+    </select>
+
+    <select id="findById" resultType="com.example.demo.schedule.entity.Schedule">
+        SELECT id, member_id, title, memo, start_date, end_date, start_time, end_time, color
+        FROM schedule
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insertSchedule" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO schedule (member_id, title, memo, start_date, end_date, start_time, end_time, color)
+        VALUES (#{memberId}, #{title}, #{memo}, #{startDate}, #{endDate}, #{startTime}, #{endTime}, #{color})
+    </insert>
+
+    <update id="updateSchedule">
+        UPDATE schedule
+        SET title      = #{title},
+            memo       = #{memo},
+            start_date = #{startDate},
+            end_date   = #{endDate},
+            start_time = #{startTime},
+            end_time   = #{endTime},
+            color      = #{color},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE
+        FROM schedule
+        WHERE id = #{id}
+    </delete>
+</mapper>
